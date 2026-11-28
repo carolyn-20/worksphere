@@ -5,6 +5,7 @@ RUN cd api && npm ci --omit=dev
 COPY frontend/package*.json ./frontend/
 RUN cd frontend && npm ci
 COPY api ./api
+COPY db ./db
 COPY frontend ./frontend
 RUN cd frontend && npm run build
 COPY deploy/start.sh ./deploy/start.sh
