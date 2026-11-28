@@ -1,8 +1,7 @@
-const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000/api/v1';
+const API = process.env.NEXT_PUBLIC_API_URL ?? '/api/v1';
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string, public requestId?: string, public current?: any, public details?: { path: string; message: string }[]) { super(message); }
 }
-// Trade-off: tokens in sessionStorage (simple, XSS-exposed). Production hardening: httpOnly cookies via Next route handlers.
 const store = { get: (k: string) => (typeof window === 'undefined' ? null : sessionStorage.getItem(k)), set: (k: string, v: string) => sessionStorage.setItem(k, v), clear: () => sessionStorage.clear() };
 export const setTokens = (a: string, r: string) => { store.set('access', a); store.set('refresh', r); };
 export const hasSession = () => !!store.get('access');
