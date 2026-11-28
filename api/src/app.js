@@ -2,6 +2,8 @@ const express = require('express'), helmet = require('helmet'), rateLimit = requ
 const crypto = require('crypto');
 const { pool } = require('./db');
 const app = express();
+// Render terminates TLS at its proxy; trust the forwarded client IP for rate limiting.
+app.set('trust proxy', 1);
 app.use(helmet());
 app.use((req, res, next) => { res.setHeader('Access-Control-Allow-Origin', process.env.CORS_ORIGIN || 'http://localhost:3001'); res.setHeader('Access-Control-Allow-Headers', 'Authorization,Content-Type,X-Request-Id'); res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS'); res.setHeader('Access-Control-Expose-Headers', 'x-request-id'); if (req.method === 'OPTIONS') return res.status(204).end(); next(); });
 app.use(express.json({ limit: '100kb' }));
